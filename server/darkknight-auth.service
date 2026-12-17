@@ -1,0 +1,39 @@
+[Unit]
+Description=Dark Knight: служба аккаунтов и синхронизации (127.0.0.1:8082)
+After=network-online.target mysql.service
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=8
+
+[Service]
+Type=simple
+User=dkauth
+Group=dkauth
+WorkingDirectory=/opt/darkknight-auth/app
+EnvironmentFile=/etc/darkknight/auth.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+# один воркер: лимиты запросов хранятся в памяти процесса; --no-proxy-headers: X-Forwarded-For разбирает сам код
+ExecStart=/opt/darkknight-auth/venv/bin/uvicorn auth.app:create_app --factory --host 127.0.0.1 --port 8082 --workers 1 --no-access-log --no-proxy-headers --no-server-header --log-level info
+Restart=always
+RestartSec=3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+MemoryMax=300M
+CPUQuota=30%
+
+[Install]
+WantedBy=multi-user.target

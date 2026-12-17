@@ -1,0 +1,31 @@
+[Unit]
+Description=Chess analysis API (Stockfish)
+After=network.target
+
+[Service]
+Type=simple
+User=chessapi
+Group=chessapi
+EnvironmentFile=/etc/chessapi.env
+Environment=CHESSAPI_BIND=127.0.0.1
+Environment=CHESSAPI_PORT=8081
+Environment=CHESSAPI_STOCKFISH=/opt/stockfish/stockfish
+Environment=CHESSAPI_CACHE_FILE=/var/lib/chessapi/cache.jsonl
+ExecStart=/usr/bin/python3 /opt/chessapi/server.py
+Restart=always
+RestartSec=3
+
+# Анализ занимает не больше одного ядра из двух и уступает сайту
+CPUQuota=100%
+MemoryMax=700M
+Nice=10
+
+# Изоляция: служба без прав, пишет только в /var/lib/chessapi
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/chessapi
+
+[Install]
+WantedBy=multi-user.target

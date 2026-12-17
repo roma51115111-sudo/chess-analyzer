@@ -1,0 +1,11 @@
+# Версии зафиксированы. Перед выкладкой проверьте обновления безопасности: pip list --outdated / pip-audit
+fastapi==0.115.6
+uvicorn==0.34.0
+PyMySQL==1.1.1
+PyJWT[crypto]==2.10.1
+cryptography==44.0.0
+requests==2.32.3
+urllib3>=2.2.3,<3  # links.py читает ответы через read1(), которого нет в 2.0.x
+# только для тестов
+pytest==8.3.4
+httpx==0.28.1

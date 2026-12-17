@@ -1,0 +1,2 @@
+# /etc/cron.d/darkknight-backup — ежедневно в 03:30 по времени сервера
+30 3 * * * root /opt/darkknight-auth/backup_db.sh >> /var/log/darkknight-backup.log 2>&1
